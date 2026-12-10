@@ -71,9 +71,13 @@ abstract class Job_AbstractArchivematicaSip extends Omeka_Job_AbstractJob
 
     protected function _shellExec($command)
     {
-        $output = shell_exec($command);
-        if (false === $output) {
-            throw new Exception(sprintf('Archivematica: invalid command: %s', $command));
+        exec(sprintf('(%s) 2>&1', $command), $output, $exitCode);
+        if (0 !== $exitCode) {
+            throw new Exception(sprintf(
+                'Archivematica: command failed (exit %d): %s',
+                $exitCode,
+                implode("\n", $output)
+            ));
         }
     }
 
