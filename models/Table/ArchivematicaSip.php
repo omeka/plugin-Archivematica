@@ -9,6 +9,13 @@ class Table_ArchivematicaSip extends Omeka_Db_Table
     public function findAllWithSourceLabels()
     {
         $db = $this->getDb();
+        // StaticSiteExport is optional; without it there are no static site names to join
+        if (!plugin_is_active('StaticSiteExport')) {
+            return $db->fetchAll("
+            SELECT sip.*, NULL AS static_site_name
+            FROM `$db->ArchivematicaSip` AS sip
+            ORDER BY sip.added DESC");
+        }
         $sql = "
         SELECT
             sip.id AS id,

@@ -7,6 +7,10 @@ class Job_PackageStaticSiteSip extends Job_AbstractArchivematicaSip
             throw new Exception(sprintf('Unsupported source type: %s', $sip->source_type));
         }
 
+        if (!plugin_is_active('StaticSiteExport')) {
+            throw new Exception('The Static Site Export plugin is not active.');
+        }
+
         $staticSite = $this->_db->getTable('StaticSite')->find($sip->source_id);
         if (!$staticSite) {
             throw new Exception('Static site export not found.');

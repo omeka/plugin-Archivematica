@@ -13,10 +13,14 @@ class Archivematica_IndexController extends Omeka_Controller_AbstractActionContr
 
     public function createAction()
     {
+        $this->view->staticSiteExportActive = plugin_is_active('StaticSiteExport');
     }
 
     public function createStaticSiteAction()
     {
+        if (!$this->_checkStaticSiteExportActive()) {
+            return;
+        }
         $csrf = new Omeka_Form_SessionCsrf;
         $this->view->csrf = $csrf;
         $this->view->staticSiteExports = $this->_helper->db->getTable('ArchivematicaSip')
@@ -50,6 +54,9 @@ class Archivematica_IndexController extends Omeka_Controller_AbstractActionContr
 
     public function packageStaticSiteAction()
     {
+        if (!$this->_checkStaticSiteExportActive()) {
+            return;
+        }
         $csrf = new Omeka_Form_SessionCsrf;
         if (!$this->getRequest()->isPost() || !$csrf->isValid($_POST)) {
             $this->_helper->flashMessenger(__('There were errors found in your form. Please edit and resubmit.'), 'error');
@@ -118,5 +125,16 @@ class Archivematica_IndexController extends Omeka_Controller_AbstractActionContr
 
         $this->_helper->flashMessenger(__('Packaging the items as an Archivematica SIP.'), 'success');
         $this->_helper->redirector('index');
+    }
+
+    // Redirect to the SIP type chooser when the optional StaticSiteExport plugin is not active
+    protected function _checkStaticSiteExportActive()
+    {
+        if (plugin_is_active('StaticSiteExport')) {
+            return true;
+        }
+        $this->_helper->flashMessenger(__('Packaging a static site export requires the Static Site Export plugin.'), 'error');
+        $this->_helper->redirector('create');
+        return false;
     }
 }
