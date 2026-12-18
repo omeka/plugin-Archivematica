@@ -10,7 +10,7 @@
 <?php else: ?>
 <?php echo pagination_links(); ?>
 <div class="table-responsive">
-<table>
+<table aria-label="<?php echo __('DIP Past Imports'); ?>">
     <thead>
         <tr>
             <th><?php echo __('DIP File'); ?></th>
@@ -19,7 +19,7 @@
             <th><?php echo __('Status'); ?></th>
             <th><?php echo __('Imported'); ?></th>
             <th><?php echo __('Owner'); ?></th>
-            <th></th>
+            <th><?php echo __('Actions'); ?></th>
         </tr>
     </thead>
     <tbody>

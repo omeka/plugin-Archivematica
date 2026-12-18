@@ -9,7 +9,7 @@
 <p><?php echo __('No SIPs have been created yet.'); ?></p>
 <?php else: ?>
 <div class="table-responsive">
-<table>
+<table aria-label="<?php echo __('SIP Past Exports'); ?>">
     <thead>
         <tr>
             <th><?php echo __('Source'); ?></th>

@@ -5,13 +5,13 @@
 <p><?php echo __('No completed static site exports found yet. Run a Static Site Export first.'); ?></p>
 <?php else: ?>
 <div class="table-responsive">
-<table>
+<table aria-label="<?php echo __('Static Site Past Exports'); ?>">
     <thead>
         <tr>
             <th><?php echo __('Static Site Export'); ?></th>
             <th><?php echo __('Exported'); ?></th>
             <th><?php echo __('SIP Status'); ?></th>
-            <th></th>
+            <th><?php echo __('Actions'); ?></th>
         </tr>
     </thead>
     <tbody>

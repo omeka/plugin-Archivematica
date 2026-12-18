@@ -1,9 +1,10 @@
+<?php queue_css_file('archivematica'); ?>
 <?php echo head(['title' => __('Create SIP')]); ?>
 <?php echo flash(); ?>
 
 <p><?php echo __('Choose what to package as an Archivematica SIP.'); ?></p>
 
-<ul class="action-links group">
+<ul class="archivematica-create-options">
     <?php if ($staticSiteExportActive): ?>
     <li>
         <a href="<?php echo html_escape(url(['controller' => 'index', 'action' => 'create-static-site'])); ?>" class="button"><?php echo __('Static Site Export'); ?></a>

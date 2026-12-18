@@ -28,7 +28,7 @@
 
 <?php if ($itemCount): ?>
 <div class="table-responsive">
-<table>
+<table aria-label="<?php echo __('Items'); ?>">
     <thead>
         <tr>
             <th><?php echo __('Title'); ?></th>

@@ -33,3 +33,13 @@
     float: none;
     margin: 0;
 }
+
+/* Side-by-side buttons on the Create SIP page */
+.archivematica-create-options {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
