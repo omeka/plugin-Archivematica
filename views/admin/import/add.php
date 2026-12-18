@@ -17,4 +17,23 @@
 </section>
 </form>
 
+<script type="text/javascript">
+jQuery(document).ready(function () {
+    // Reject a chosen DIP file that exceeds the maximum file size
+    jQuery('#dip_file').on('change', function () {
+        var input = jQuery(this);
+        var maxSize = parseInt(input.data('max-file-size'), 10);
+        input.siblings('ul.error').remove();
+        input.removeAttr('aria-invalid aria-describedby');
+        if (!this.files[0] || !maxSize || this.files[0].size <= maxSize) {
+            return;
+        }
+        input.val('');
+        input.attr({'aria-invalid': 'true', 'aria-describedby': 'dip_file-error'});
+        jQuery('<ul class="error" id="dip_file-error" role="alert">')
+            .append(jQuery('<li>').text(input.data('size-error')))
+            .insertAfter(input);
+    });
+});
+</script>
 <?php echo foot(); ?>

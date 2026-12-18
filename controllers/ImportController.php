@@ -23,8 +23,19 @@ class Archivematica_ImportController extends Omeka_Controller_AbstractActionCont
         if (!$this->getRequest()->isPost()) {
             return;
         }
-        if (!$csrf->isValid($_POST) || !$form->isValid($_POST)) {
+        // PHP discards the whole POST body when it exceeds post_max_size
+        if (empty($_POST) && $this->getRequest()->getServer('CONTENT_LENGTH') > 0) {
+            $form->getElement('dip_file')->addError(Archivematica_Form_Import::getSizeError());
+            $this->_helper->flashMessenger(Archivematica_Form_Import::getSizeError(), 'error');
+            return;
+        }
+        if (!$csrf->isValid($_POST)) {
             $this->_helper->flashMessenger(__('There were errors found in your form. Please edit and resubmit.'), 'error');
+            return;
+        }
+        if (!$form->isValid($_POST)) {
+            $fileErrors = array_unique($form->getElement('dip_file')->getMessages());
+            $this->_helper->flashMessenger($fileErrors ? implode(' ', $fileErrors) : __('There were errors found in your form. Please edit and resubmit.'), 'error');
             return;
         }
 
