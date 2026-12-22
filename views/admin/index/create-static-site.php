@@ -1,4 +1,5 @@
 <?php echo head(['title' => __('Package a Static Site Export'), 'bodyclass' => 'archivematica browse']); ?>
+<?php echo $this->partial('archivematica-navigation.php'); ?>
 <?php echo flash(); ?>
 
 <?php if (empty($staticSiteExports)): ?>

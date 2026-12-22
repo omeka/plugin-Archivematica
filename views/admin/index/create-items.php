@@ -1,5 +1,6 @@
 <?php queue_css_file('archivematica'); ?>
 <?php echo head(['title' => __('Package Items'), 'bodyclass' => 'archivematica items advanced-search']); ?>
+<?php echo $this->partial('archivematica-navigation.php'); ?>
 <?php echo flash(); ?>
 
 <?php if (isset($itemCount)): ?>
